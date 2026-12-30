@@ -32,6 +32,16 @@
  */
 
 @theme inline {
+  --font-sans: "Figtree", ui-sans-serif, system-ui, sans-serif;
+  --shadow-prompt: 0 24px 60px -24px color-mix(in oklab, var(--foreground) 35%, transparent);
+  --color-available: var(--available);
+  --color-available-foreground: var(--available-foreground);
+  --color-taken: var(--taken);
+  --color-taken-foreground: var(--taken-foreground);
+  --color-blocked: var(--blocked);
+  --color-blocked-foreground: var(--blocked-foreground);
+  --color-unsure: var(--unsure);
+  --color-unsure-foreground: var(--unsure-foreground);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -74,40 +84,54 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
+/* Lovable brand palette: creme, black, blue, pink, orange. */
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 0.75rem;
+  --brand-blue: oklch(0.6061 0.2127 267.53);
+  --brand-light-blue: oklch(0.6711 0.1749 259.09);
+  --brand-pink: oklch(0.6433 0.2582 4.99);
+  --brand-bubblegum: oklch(0.8392 0.1473 329.17);
+  --brand-orange: oklch(0.7056 0.1962 43.94);
+  --background: oklch(0.9675 0.0098 87.47);
+  --foreground: oklch(0.2221 0 0);
+  --card: oklch(0.988 0.0041 91.45);
+  --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --primary: var(--foreground);
+  --primary-foreground: var(--background);
+  --secondary: oklch(0.935 0.012 87);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.935 0.012 87);
+  --muted-foreground: oklch(0.48 0.008 87);
+  --accent: oklch(0.935 0.012 87);
+  --accent-foreground: var(--foreground);
+  --destructive: oklch(0.6171 0.2471 27.45);
+  --destructive-foreground: oklch(0.988 0.0041 91.45);
+  --border: oklch(0.895 0.012 87);
+  --input: oklch(0.895 0.012 87);
+  --ring: var(--brand-blue);
+  --available: oklch(0.5069 0.2069 266.01);
+  --available-foreground: oklch(0.988 0.0041 91.45);
+  --taken: oklch(0.91 0.012 87);
+  --taken-foreground: var(--foreground);
+  --blocked: oklch(0.528 0.2123 4.41);
+  --blocked-foreground: oklch(0.988 0.0041 91.45);
+  --unsure: oklch(0.7931 0.1679 69.73);
+  --unsure-foreground: var(--foreground);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(0.988 0.0041 91.45);
+  --sidebar-foreground: var(--foreground);
+  --sidebar-primary: var(--foreground);
+  --sidebar-primary-foreground: var(--background);
+  --sidebar-accent: oklch(0.935 0.012 87);
+  --sidebar-accent-foreground: var(--foreground);
+  --sidebar-border: oklch(0.895 0.012 87);
+  --sidebar-ring: var(--brand-blue);
 }
 
 .dark {
@@ -155,4 +179,14 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+}
+
+/* The signature Lovable glow: blue, pink and orange fading into creme. */
+@utility bg-aurora {
+  background-image:
+    linear-gradient(to bottom, transparent 62%, var(--background)),
+    radial-gradient(60% 55% at 18% 62%, var(--brand-light-blue), transparent 70%),
+    radial-gradient(55% 50% at 82% 58%, var(--brand-bubblegum), transparent 70%),
+    radial-gradient(60% 55% at 55% 92%, var(--brand-pink), transparent 70%),
+    radial-gradient(45% 45% at 78% 96%, var(--brand-orange), transparent 75%);
 }

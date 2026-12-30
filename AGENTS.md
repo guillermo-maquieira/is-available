@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- A name is reported free only when lovable.app answers with `x-lovable-serve-error: project_not_found` (checked server-side in `src/lib/subdomain*`), because any other answer, including errors, may mean it is taken.
