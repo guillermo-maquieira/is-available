@@ -115,7 +115,7 @@
   --available-foreground: oklch(0.988 0.0041 91.45);
   --taken: oklch(0.53 0.21 27);
   --taken-foreground: oklch(0.988 0.0041 91.45);
-  --blocked: oklch(0.2221 0 0);
+  --blocked: oklch(0.5 0.008 87);
   --blocked-foreground: oklch(0.988 0.0041 91.45);
   --unsure: oklch(0.7931 0.1679 69.73);
   --unsure-foreground: var(--foreground);
