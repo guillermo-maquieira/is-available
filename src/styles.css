@@ -111,11 +111,11 @@
   --border: oklch(0.895 0.012 87);
   --input: oklch(0.895 0.012 87);
   --ring: var(--brand-blue);
-  --available: oklch(0.5069 0.2069 266.01);
+  --available: oklch(0.52 0.15 150);
   --available-foreground: oklch(0.988 0.0041 91.45);
-  --taken: oklch(0.91 0.012 87);
-  --taken-foreground: var(--foreground);
-  --blocked: oklch(0.528 0.2123 4.41);
+  --taken: oklch(0.53 0.21 27);
+  --taken-foreground: oklch(0.988 0.0041 91.45);
+  --blocked: oklch(0.2221 0 0);
   --blocked-foreground: oklch(0.988 0.0041 91.45);
   --unsure: oklch(0.7931 0.1679 69.73);
   --unsure-foreground: var(--foreground);
